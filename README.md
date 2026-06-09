@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🔍 AI-powered Cloud Cost Detective
 
 > Production-grade AWS EKS platform with GitOps, full observability,
@@ -196,3 +197,6 @@ gitops-project/
 ## 📄 License
 
 MIT License
+=======
+# gitops_project
+>>>>>>> a8f1199daace69ec69e72c82ffd554310b9d2091
