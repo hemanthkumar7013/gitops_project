@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cost-detective-app
+  namespace: argocd
+  annotations:
+    # ArgoCD Image Updater — watches ECR for new tags
+    argocd-image-updater.argoproj.io/image-list: app=REPLACE_WITH_ECR_URL
+    argocd-image-updater.argoproj.io/app.update-strategy: newest-build
+    argocd-image-updater.argoproj.io/write-back-method: git
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/REPLACE_WITH_YOUR_REPO
+    targetRevision: HEAD
+    path: k8s
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true      # Remove deleted resources
+      selfHeal: true   # Fix manual changes
+    syncOptions:
+      - CreateNamespace=true
